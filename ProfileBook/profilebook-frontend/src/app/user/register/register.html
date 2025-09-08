@@ -1,0 +1,74 @@
+<!-- Styled Register page (template-driven, keeps your existing TS properties & register()) -->
+<div class="register-bg d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <div class="card shadow-sm register-card">
+    <div class="card-body p-4">
+      <div class="d-flex align-items-center mb-3">
+        <div class="avatar rounded-circle d-flex align-items-center justify-content-center me-3">
+          <i class="bi bi-person-plus-fill fs-4"></i>
+        </div>
+        <h4 class="mb-0">Create an account</h4>
+      </div>
+
+      <!-- template-driven: keep your existing register() and properties username,password,role -->
+      <form (ngSubmit)="register()" #f="ngForm" novalidate>
+        <div class="row g-2">
+          <div class="col-12">
+            <label for="username" class="form-label">Username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              class="form-control"
+              placeholder="Choose a username"
+              required
+              [(ngModel)]="username"
+            />
+          </div>
+
+          <div class="col-12 mt-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="form-control"
+              placeholder="Create a password"
+              required
+              [(ngModel)]="password"
+            />
+          </div>
+
+          <div class="col-12 mt-3">
+            <label for="role" class="form-label">Role</label>
+            <select
+              id="role"
+              name="role"
+              class="form-select"
+              [(ngModel)]="role"
+              required
+            >
+              <option value="" disabled selected>Select a role</option>
+              <option>User</option>
+              <option>Admin</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-success btn-lg" [disabled]="f.invalid">
+            Register
+          </button>
+        </div>
+
+        <div class="text-center mt-3 small">
+          <span class="text-muted">Already have an account?</span>
+          <a class="ms-2" routerLink="/login">Login</a>
+        </div>
+
+        <div *ngIf="message" class="mt-3 text-center">
+          <p class="mb-0 text-danger">{{ message }}</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+/* Page background gradient */
+.login-bg {
+  background: linear-gradient(120deg, rgba(37,117,252,0.95), rgba(106,17,203,0.95));
+  min-height: 100vh;
+}
+
+/* Card */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Avatar */
+.login-card .avatar {
+  width: 48px;
+  height: 48px;
+  background: rgba(37,117,252,0.15);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Input styling */
+.login-card .form-control {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Button styling */
+.login-card .btn-primary {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* small text */
+.login-card .small {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/* responsive spacing */
+@media (max-width: 576px) {
+  .login-card { padding: 1rem; margin: 0.5rem; }
+}

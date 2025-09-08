@@ -1,0 +1,97 @@
+/* admin-users-modern.css */
+
+/* Page background and container padding */
+.admin-bg {
+  background: linear-gradient(180deg,#f7fbff 0%, #ffffff 100%);
+  min-height: 100vh;
+  padding-bottom: 2.5rem;
+}
+
+/* Heading */
+.page-heading {
+  color: #0d6efd;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Filter card */
+.filter-card .input-group-text {
+  border-right: 0;
+  background: transparent;
+}
+.filter-card .form-control {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Table visuals */
+.table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+.table thead th {
+  border-bottom: 0;
+  background: transparent;
+  font-weight: 600;
+}
+.table tbody tr.table-row {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(13,110,253,0.04);
+  margin-bottom: 8px;
+}
+.table tbody tr.table-row td {
+  border: none;
+  vertical-align: middle;
+}
+
+/* Role badges */
+.role-badge {
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .82rem;
+}
+.user-badge {
+  background: rgba(108,117,125,0.10);
+  color: #6c757d;
+}
+.admin-badge {
+  background: rgba(13,110,253,0.10);
+  color: #0d6efd;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  padding: .4rem .65rem;
+}
+.btn-outline-primary {
+  color: #0d6efd;
+  border-color: rgba(13,110,253,0.14);
+}
+.btn-outline-danger {
+  border-color: rgba(220,53,69,0.12);
+}
+
+/* Card shadow */
+.card {
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .page-heading { font-size: 1rem; }
+  .filter-card .row { gap: .75rem; }
+  .table tbody tr.table-row { display: block; padding: .75rem; }
+  .table thead { display: none; } /* mobile: show list style */
+  .table tbody tr.table-row td {
+    display: flex;
+    justify-content: space-between;
+    padding: .4rem 0;
+  }
+  .table tbody tr.table-row td:first-child {
+    font-weight: 700;
+  }
+}

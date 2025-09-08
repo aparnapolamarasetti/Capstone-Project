@@ -1,0 +1,89 @@
+/* admin-reports-modern.css */
+
+/* page background / container */
+.admin-bg {
+  background: linear-gradient(180deg,#f7fbff 0%, #ffffff 100%);
+  min-height: 100vh;
+  padding-bottom: 2.5rem;
+}
+
+/* heading */
+.page-heading {
+  color: #0d6efd;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* filter card */
+.filter-card .input-group-text {
+  border-right: 0;
+  background: transparent;
+}
+.filter-card .form-control {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+/* table visuals: subtle cards for rows */
+.table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+.table thead th {
+  border-bottom: 0;
+  background: transparent;
+  font-weight: 600;
+}
+.table tbody tr.table-row {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(2,6,23,0.03);
+  margin-bottom: 8px;
+}
+.table tbody tr.table-row td {
+  border: none;
+  vertical-align: middle;
+}
+
+/* reason cell style */
+.report-reason {
+  max-width: 520px;
+  white-space: normal;
+  word-break: break-word;
+  color: #212529;
+}
+
+/* card look */
+.card {
+  border: 0;
+  border-radius: 12px;
+}
+
+/* buttons */
+.btn {
+  border-radius: 8px;
+  padding: .4rem .65rem;
+}
+
+/* responsive: convert table into stacked list on small screens */
+@media (max-width: 768px) {
+  .filter-card .row { gap: .75rem; }
+  .table thead { display: none; }
+  .table tbody tr.table-row {
+    display: block;
+    padding: .75rem;
+    margin-bottom: 0.75rem;
+  }
+  .table tbody tr.table-row td {
+    display: flex;
+    justify-content: space-between;
+    padding: .35rem 0;
+  }
+  .table tbody tr.table-row td:first-child {
+    font-weight: 700;
+    width: 30%;
+  }
+  .table tbody tr.table-row td:nth-child(2) {
+    width: 70%;
+  }
+}

@@ -1,0 +1,78 @@
+<!-- admin-reports-modern.html -->
+<div class="admin-bg p-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="m-0 page-heading">Admin • Reports</h3>
+
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-outline-secondary btn-sm" href="/admin/posts">Back to Post Approvals</a>
+      <a class="btn btn-outline-secondary btn-sm" href="/posts">Back to User Posts</a>
+      <button class="btn btn-outline-danger btn-sm" (click)="fetchReports()" [disabled]="loading">
+        {{ loading ? 'Refreshing…' : 'Refresh' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card mb-3 filter-card shadow-sm">
+    <div class="card-body">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0">🔎</span>
+            <input [(ngModel)]="q" (input)="applyFilters()" class="form-control border-start-0" placeholder="Filter by reason…" />
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0">👤</span>
+            <input [(ngModel)]="user" (input)="applyFilters()" class="form-control border-start-0" placeholder="Reporting user…" />
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0">🚩</span>
+            <input [(ngModel)]="reported" (input)="applyFilters()" class="form-control border-start-0" placeholder="Reported user…" />
+          </div>
+        </div>
+
+        <div class="col-12 text-end mt-2">
+          <button class="btn btn-sm btn-link" (click)="clearFilters()">Clear filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover table-sm align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width:80px;">ID</th>
+            <th>Reason</th>
+            <th style="width:200px;">Reporting User</th>
+            <th style="width:200px;">Reported User</th>
+            <th style="width:220px;">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of filtered" class="table-row">
+            <td class="fw-semibold">{{ r.id }}</td>
+            <td class="report-reason">{{ r.reason }}</td>
+            <td>{{ r.reportingUser }}</td>
+            <td>{{ r.reportedUser }}</td>
+            <td>{{ r.time ? (r.time | date:'medium') : '' }}</td>
+          </tr>
+
+          <tr *ngIf="!loading && !filtered.length">
+            <td colspan="5" class="text-center text-muted py-4">No reports found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

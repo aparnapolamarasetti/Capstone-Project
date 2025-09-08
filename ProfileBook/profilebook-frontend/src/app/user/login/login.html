@@ -1,0 +1,67 @@
+<!-- Login Page (template-driven, works with FormsModule and your existing TS) -->
+<div class="login-bg d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <div class="card shadow-sm login-card">
+    <div class="card-body p-4">
+      <div class="d-flex align-items-center mb-3">
+        <!-- <div class="avatar rounded-circle d-flex align-items-center justify-content-center me-3">
+          <i class="bi bi-person-fill fs-4"></i>
+        </div> -->
+        <h4 class="mb-0">Welcome back</h4>
+      </div>
+
+      <!-- Template-driven form: keep your existing handler (login()) and component properties -->
+      <form (ngSubmit)="login()" #f="ngForm" novalidate>
+        <!-- Username -->
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            class="form-control"
+            placeholder="Enter username"
+            required
+            [(ngModel)]="username"
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-control"
+            placeholder="Enter password"
+            required
+            [(ngModel)]="password"
+          />
+        </div>
+
+        <!-- Submit -->
+        <div class="d-grid mb-3">
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg"
+            [disabled]="f.invalid"
+          >
+            Login
+          </button>
+        </div>
+
+        <!-- Message (success / error from your component) -->
+        <div *ngIf="message" class="alert alert-info py-2 text-center mb-0">
+          {{ message }}
+        </div>
+
+        <hr class="my-3" />
+
+        <div class="text-center small">
+          <span class="text-muted">Don't have an account?</span>
+          <a class="ms-2" routerLink="/register">Register</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
